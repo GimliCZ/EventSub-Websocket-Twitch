@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
 using Twitch.EventSub.API.Enums;
 using Twitch.EventSub.API.Extensions;
+using Twitch.EventSub.API.Providers;
 using Twitch.EventSub.SubsRegister;
 using Twitch.EventSub.SubsRegister.Models;
 using Twitch.EventSub.User;
@@ -85,6 +86,16 @@ namespace TwitchEventSub_Websocket.Tests.SanityChecks
 
             // Verify counts are the same
             Assert.Equal(registryItemCount, subscriptionTypeCount);
+        }
+
+        [Fact]
+        public void TestEverySubscriptionStatusTypeHasStatusString()
+        {
+            foreach (var status in Enum.GetValues<SubscriptionStatusTypes>())
+            {
+                // Throws for values that StatusProvider does not map
+                Assert.NotNull(StatusProvider.GetStatusString(status));
+            }
         }
 
         [Fact]

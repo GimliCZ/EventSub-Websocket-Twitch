@@ -40,6 +40,15 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelGuest
         [JsonProperty("state")]
         public string State { get; set; }
 
+        [JsonProperty("host_user_id")]
+        public string HostUserId { get; set; }
+
+        [JsonProperty("host_user_name")]
+        public string HostUserName { get; set; }
+
+        [JsonProperty("host_user_login")]
+        public string HostUserLogin { get; set; }
+
         [JsonProperty("host_video_enabled")]
         public bool IsHostVideoEnabled { get; set; }
 

@@ -12,5 +12,8 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelChat.Models
 
         [JsonProperty("duration_months")]
         public int DurationMonths { get; set; }
+
+        [JsonProperty("is_free_trial")]
+        public bool IsFreeTrial { get; set; }
     }
 }

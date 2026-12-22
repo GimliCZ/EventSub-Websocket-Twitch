@@ -27,11 +27,14 @@ public class ChannelBitsUseEvent : WebSocketNotificationEvent
     public int Bits { get; init; }
 
     [JsonProperty("type")]
-    public string Type { get; init; } = null!; // "cheer" | "power_up"
+    public string Type { get; init; } = null!; // "cheer" | "power_up" | "custom_power_up"
 
     [JsonProperty("message")]
     public Message? Message { get; init; }
 
     [JsonProperty("power_up")]
     public PowerUpData? PowerUp { get; init; }
+
+    [JsonProperty("custom_power_up")]
+    public CustomPowerUpData? CustomPowerUp { get; init; }
 }

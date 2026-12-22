@@ -293,6 +293,39 @@
     <None Update="NotificationsTests\NotificationsMessages\UserWhisperReceived.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelCustomPowerUpRedemptionAdd.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelBitsUseCustomPowerUp.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelChatMessageGif.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelChatNotificationResub.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelChatNotificationSharedChatSubGift.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelChatNotificationSharedChatCommunitySubGift.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelChatNotificationWatchStreak.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelChatNotificationModiversary.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelChatNotificationGiftedDropsSummary.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelChatNotificationCharityDonation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelChatNotificationSharedChatSub.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>

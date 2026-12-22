@@ -93,6 +93,15 @@ namespace Twitch.EventSub.SubsRegister
             Conditions = CondList(ConditionTypes.BroadcasterUserId)
         };
 
+        public static readonly RegisterItem RegChannelCustomPowerUpRedemptionAdd = new RegisterItem
+        {
+            Key = RegisterKeys.ChannelCustomPowerUpRedemptionAdd.ToEventString(),
+            Ver = "1",
+            SpecificObject = typeof(ChannelCustomPowerUpRedemptionAddEvent),
+            SubscriptionType = SubscriptionTypes.ChannelCustomPowerUpRedemptionAdd,
+            Conditions = CondList(ConditionTypes.BroadcasterUserId, ConditionTypes.RewardId)
+        };
+
         public static readonly RegisterItem RegConduitShardDisabled = new RegisterItem
         {
             Key = RegisterKeys.ConduitShardDisabled.ToEventString(),

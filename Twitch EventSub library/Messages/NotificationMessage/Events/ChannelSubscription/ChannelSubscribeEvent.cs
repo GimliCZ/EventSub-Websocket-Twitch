@@ -27,5 +27,8 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelSubscriptio
 
         [JsonProperty("is_gift")]
         public bool IsGift { get; set; }
+
+        [JsonProperty("is_free_trial")]
+        public bool IsFreeTrial { get; set; }
     }
 }

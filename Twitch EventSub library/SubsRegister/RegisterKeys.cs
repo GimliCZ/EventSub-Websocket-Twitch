@@ -221,6 +221,9 @@ namespace Twitch.EventSub.SubsRegister
         [EnumMember(Value = "channel.bits.use")]
         ChannelBitsUse,
         
+        [EnumMember(Value = "channel.custom_power_up_redemption.add")]
+        ChannelCustomPowerUpRedemptionAdd,
+
         [EnumMember(Value = "channel.update")]
         ChannelUpdate,
         

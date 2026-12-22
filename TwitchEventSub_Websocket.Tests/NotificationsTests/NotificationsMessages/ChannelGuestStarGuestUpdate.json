@@ -28,6 +28,9 @@
     "guest_user_login": "cool_guest",
     "slot_id": "1",
     "state": "live",
+    "host_user_id": "1337",
+    "host_user_name": "Cool_User",
+    "host_user_login": "cool_user",
     "host_video_enabled": true,
     "host_audio_enabled": true,
     "host_volume": 100

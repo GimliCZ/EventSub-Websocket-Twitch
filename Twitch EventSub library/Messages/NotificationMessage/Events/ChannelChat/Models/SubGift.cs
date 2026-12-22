@@ -8,7 +8,7 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelChat.Models
         public int DurationMonths { get; set; }
 
         [JsonProperty("cumulative_total")]
-        public int CumulativeTotal { get; set; }
+        public int? CumulativeTotal { get; set; }
 
         [JsonProperty("recipient_user_id")]
         public string RecipientUserId { get; set; }

@@ -6,8 +6,11 @@
         NotificationFailuresExceeded,
         AuthorizationRevoked,
         ModeratorRemoved,
+        GuestStarModeratorRemoved,
         UserRemoved,
+        ChatUserBanned,
         VersionRemoved,
+        BetaMaintenance,
         WebsocketDisconnected,
         WebsocketFailedPingPong,
         WebsocketReceivedInboundTraffic,
@@ -15,6 +18,8 @@
         WebsocketInternalError,
         WebsocketNetworkTimeout,
         WebsocketNetworkError,
+        WebsocketFailedToReconnect,
+        ConduitDeleted,
 
         //My addition - describes all possible states
         Empty

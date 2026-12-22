@@ -80,5 +80,65 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelChat
 
         [JsonProperty("charity_donation")]
         public CharityDonationNotification CharityDonation { get; set; }
+
+        [JsonProperty("watch_streak")]
+        public WatchStreakNotification? WatchStreak { get; set; }
+
+        [JsonProperty("modiversary")]
+        public ModiversaryNotification? Modiversary { get; set; }
+
+        [JsonProperty("gifted_drops_summary")]
+        public GiftedDropsSummaryNotification? GiftedDropsSummary { get; set; }
+
+        [JsonProperty("source_broadcaster_user_id")]
+        public string? SourceBroadcasterUserId { get; set; }
+
+        [JsonProperty("source_broadcaster_user_name")]
+        public string? SourceBroadcasterUserName { get; set; }
+
+        [JsonProperty("source_broadcaster_user_login")]
+        public string? SourceBroadcasterUserLogin { get; set; }
+
+        [JsonProperty("source_message_id")]
+        public string? SourceMessageId { get; set; }
+
+        [JsonProperty("source_badges")]
+        public List<Badge>? SourceBadges { get; set; }
+
+        [JsonProperty("is_source_only")]
+        public bool? IsSourceOnly { get; set; }
+
+        [JsonProperty("shared_chat_sub")]
+        public SubEvent? SharedChatSub { get; set; }
+
+        [JsonProperty("shared_chat_resub")]
+        public ResubEvent? SharedChatResub { get; set; }
+
+        [JsonProperty("shared_chat_sub_gift")]
+        public SubGift? SharedChatSubGift { get; set; }
+
+        [JsonProperty("shared_chat_community_sub_gift")]
+        public CommunitySubGift? SharedChatCommunitySubGift { get; set; }
+
+        [JsonProperty("shared_chat_gift_paid_upgrade")]
+        public GiftPaidUpgradeNotification? SharedChatGiftPaidUpgrade { get; set; }
+
+        [JsonProperty("shared_chat_prime_paid_upgrade")]
+        public PrimePaidUpgradeNotification? SharedChatPrimePaidUpgrade { get; set; }
+
+        [JsonProperty("shared_chat_pay_it_forward")]
+        public PayItForwardNotification? SharedChatPayItForward { get; set; }
+
+        [JsonProperty("shared_chat_raid")]
+        public RaidNotification? SharedChatRaid { get; set; }
+
+        [JsonProperty("shared_chat_announcement")]
+        public Announcement? SharedChatAnnouncement { get; set; }
+
+        [JsonProperty("shared_chat_modiversary")]
+        public ModiversaryNotification? SharedChatModiversary { get; set; }
+
+        [JsonProperty("shared_chat_gifted_drops_summary")]
+        public GiftedDropsSummaryNotification? SharedChatGiftedDropsSummary { get; set; }
     }
 }

@@ -24,6 +24,7 @@
     "bits": 2,
     "type": "cheer",
     "power_up": null,
+    "custom_power_up": null,
     "message": {
       "text": "cheer1 hi cheer1",
       "fragments": [

@@ -11,7 +11,7 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelChat.Models
         public int DurationMonths { get; set; }
 
         [JsonProperty("streak_months")]
-        public int StreakMonths { get; set; }
+        public int? StreakMonths { get; set; }
 
         [JsonProperty("sub_tier")]
         public string SubTier { get; set; }
@@ -33,5 +33,8 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelChat.Models
 
         [JsonProperty("gifter_user_login")]
         public string GifterUserLogin { get; set; }
+
+        [JsonProperty("is_free_trial")]
+        public bool IsFreeTrial { get; set; }
     }
 }

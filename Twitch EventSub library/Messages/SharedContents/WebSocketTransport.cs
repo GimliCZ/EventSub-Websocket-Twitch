@@ -10,6 +10,9 @@ namespace Twitch.EventSub.Messages.SharedContents
         [JsonProperty("session_id")]
         public string SessionId { get; set; }
 
+        [JsonProperty("conduit_id", NullValueHandling = NullValueHandling.Ignore)]
+        public string? ConduitId { get; set; }
+
         [JsonProperty("connected_at")]
         public DateTime connectedAt { get; set; }
 

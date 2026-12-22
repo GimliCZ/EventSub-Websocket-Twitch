@@ -19,5 +19,8 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelChat.Models
 
         [JsonProperty("mention")]
         public string Mention { get; set; }
+
+        [JsonProperty("gif")]
+        public Gif? Gif { get; set; }
     }
 }

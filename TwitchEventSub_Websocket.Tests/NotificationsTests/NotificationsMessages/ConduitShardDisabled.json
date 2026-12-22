@@ -20,6 +20,7 @@
     "status": "websocket_disconnected",
     "transport": {
       "method": "websocket",
+      "callback": null,
       "session_id": "ad1c9fc3-0d99-4eb7-8a04-8608e8ff9ec9",
       "connected_at": "2020-11-10T14:32:18.730260295Z",
       "disconnected_at": "2020-11-11T14:32:18.730260295Z"
