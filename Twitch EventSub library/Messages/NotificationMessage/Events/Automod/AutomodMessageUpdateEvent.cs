@@ -36,7 +36,7 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.Automod
         public string MessageId { get; set; }
 
         [JsonProperty("message")]
-        public string Message { get; set; }
+        public AutomodMessage Message { get; set; }
 
         [JsonProperty("level")]
         public int Level { get; set; }
@@ -49,8 +49,5 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.Automod
 
         [JsonProperty("held_at")]
         public DateTime HeldAt { get; set; }
-
-        [JsonProperty("fragments")]
-        public FragmentsOld Fragments { get; set; }
     }
 }

@@ -45,8 +45,10 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             var Event = notificationMessage?.Payload?.Event;
             Assert.IsType<AutomodMessageHoldEvent>(Event);
             var automodhold = (AutomodMessageHoldEvent)Event;
-            Assert.Equal(5, automodhold.Level);
-            Assert.Equal("prefix", automodhold.Fragments.Cheermotes.First().Prefix);
+            Assert.Equal(4, automodhold.Level);
+            Assert.Equal("This is a bad message badtextemote1 cheer100", automodhold.Message.Text);
+            Assert.Equal("emote-123", automodhold.Message.Fragments[1].Emote.Id);
+            Assert.Equal("cheer", automodhold.Message.Fragments.Last().Cheermote.Prefix);
                 
         }
         [Fact]
@@ -83,7 +85,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             var Event = notificationMessage?.Payload?.Event;
             Assert.IsType<AutomodMessageUpdateEvent>(Event);
             var automod = (AutomodMessageUpdateEvent)Event;
-            Assert.Equal(5, automod.Level);
+            Assert.Equal(4, automod.Level);
                 
                 
         }
@@ -104,6 +106,9 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<AutomodMessageUpdateEvent>(Event);
             var automod = (AutomodMessageUpdateEvent)Event;
             Assert.Equal("baduser", automod.UserName);
+            Assert.Equal("This is a bad message badtextemote1 cheer100", automod.Message.Text);
+            Assert.Equal("emote-123", automod.Message.Fragments[1].Emote.Id);
+            Assert.Equal("cheer", automod.Message.Fragments.Last().Cheermote.Prefix);
         }
         [Fact]
         public async Task MessageProcessing_AutomodMessageUpdateV2()
@@ -140,7 +145,10 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<AutomodSettingsUpdateEvent>(Event);
             var automod = (AutomodSettingsUpdateEvent)Event;
                 
-            Assert.Equal(3, automod.data.First().Aggression);
+            Assert.Equal("cooluser", automod.BroadcasterUserLogin);
+            Assert.Equal("coolmod", automod.ModeratorUserLogin);
+            Assert.Equal(3, automod.Aggression);
+            Assert.Null(automod.OverallLevel);
         }
         [Fact]
         public async Task MessageProcessing_AutomodTermsUpdate()
