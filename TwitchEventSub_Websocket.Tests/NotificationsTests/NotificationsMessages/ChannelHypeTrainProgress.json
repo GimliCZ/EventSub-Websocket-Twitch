@@ -2,7 +2,7 @@
   "subscription": {
     "id": "f1c2a387-161a-49f9-a165-0f21d7a4e1c4",
     "type": "channel.hype_train.progress",
-    "version": "1",
+    "version": "2",
     "status": "enabled",
     "cost": 0,
     "condition": {
@@ -15,14 +15,13 @@
     "created_at": "2019-11-16T10:11:12.634234626Z"
   },
   "event": {
-    "id": "1b0AsbInCHZW2SQFQkCzqN07Ib2",
+    "id": "1b0f8c2e-3d4a-4f6b-9c7d-2e5a8b1c4d3f",
     "broadcaster_user_id": "1337",
     "broadcaster_user_login": "cool_user",
     "broadcaster_user_name": "Cool_User",
-    "level": 2,
-    "total": 700,
-    "progress": 200,
-    "goal": 1000,
+    "total": 137,
+    "progress": 137,
+    "goal": 500,
     "top_contributions": [
       {
         "user_id": "123",
@@ -30,23 +29,13 @@
         "user_name": "PogChamp",
         "type": "bits",
         "total": 50
-      },
-      {
-        "user_id": "456",
-        "user_login": "kappa",
-        "user_name": "Kappa",
-        "type": "subscription",
-        "total": 45
       }
     ],
-    "last_contribution": {
-      "user_id": "123",
-      "user_login": "pogchamp",
-      "user_name": "PogChamp",
-      "type": "bits",
-      "total": 50
-    },
+    "shared_train_participants": null,
+    "level": 1,
     "started_at": "2020-07-15T17:16:03.17106713Z",
-    "expires_at": "2020-07-15T17:16:11.17106713Z"
+    "expires_at": "2020-07-15T17:16:11.17106713Z",
+    "is_shared_train": false,
+    "type": "regular"
   }
 }

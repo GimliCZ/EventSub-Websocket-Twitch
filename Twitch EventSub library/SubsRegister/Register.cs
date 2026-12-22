@@ -204,7 +204,7 @@ namespace Twitch.EventSub.SubsRegister
         public static readonly RegisterItem RegChannelHypeTrainBegin = new RegisterItem
         {
             Key = RegisterKeys.ChannelHypeTrainBegin.ToEventString(),
-            Ver = "1",
+            Ver = "2",
             SpecificObject = typeof(ChannelHypeTrainBeginEvent),
             SubscriptionType = SubscriptionTypes.ChannelHypeTrainBegin,
             Conditions = CondList(ConditionTypes.BroadcasterUserId)
@@ -213,7 +213,7 @@ namespace Twitch.EventSub.SubsRegister
         public static readonly RegisterItem RegChannelHypeTrainEnd = new RegisterItem
         {
             Key = RegisterKeys.ChannelHypeTrainEnd.ToEventString(),
-            Ver = "1",
+            Ver = "2",
             SpecificObject = typeof(ChannelHypeTrainEndEvent),
             SubscriptionType = SubscriptionTypes.ChannelHypeTrainEnd,
             Conditions = CondList(ConditionTypes.BroadcasterUserId)
@@ -222,7 +222,7 @@ namespace Twitch.EventSub.SubsRegister
         public static readonly RegisterItem RegChannelHypeTrainProgress = new RegisterItem
         {
             Key = RegisterKeys.ChannelHypeTrainProgress.ToEventString(),
-            Ver = "1",
+            Ver = "2",
             SpecificObject = typeof(ChannelHypeTrainProgressEvent),
             SubscriptionType = SubscriptionTypes.ChannelHypeTrainProgress,
             Conditions = CondList(ConditionTypes.BroadcasterUserId)

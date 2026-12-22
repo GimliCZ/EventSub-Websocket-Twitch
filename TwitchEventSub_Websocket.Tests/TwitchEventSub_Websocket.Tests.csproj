@@ -326,6 +326,12 @@
     <None Update="NotificationsTests\NotificationsMessages\ChannelChatNotificationSharedChatSub.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelHypeTrainBeginShared.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="NotificationsTests\NotificationsMessages\ChannelHypeTrainEndShared.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>

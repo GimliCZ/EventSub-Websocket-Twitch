@@ -454,7 +454,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
         {
             string messageString = await HelperFunctions.LoadNotificationAsync(
                 "channel.hype_train.begin",
-                "1",
+                "2",
                 AddPath,
                 "ChannelHypeTrainBegin.json"
                 );
@@ -469,8 +469,12 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<ChannelHypeTrainBeginEvent>(Event);
             var hypeBegin = (ChannelHypeTrainBeginEvent)Event;
             Assert.Equal("pogchamp", hypeBegin.TopContributions.FirstOrDefault().UserLogin);
-            Assert.Equal("pogchamp", hypeBegin.LastContribution.UserLogin);
-            Assert.Equal(2, hypeBegin.Level);
+            Assert.Equal(1, hypeBegin.Level);
+            Assert.Equal(4, hypeBegin.AllTimeHighLevel);
+            Assert.Equal(2845, hypeBegin.AllTimeHighTotal);
+            Assert.Equal("regular", hypeBegin.Type);
+            Assert.False(hypeBegin.IsSharedTrain);
+            Assert.Null(hypeBegin.SharedTrainParticipants);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
@@ -481,7 +485,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
         {
             string messageString = await HelperFunctions.LoadNotificationAsync(
                 "channel.hype_train.end",
-                "1",
+                "2",
                 AddPath,
                 "ChannelHypeTrainEnd.json"
                 );
@@ -496,11 +500,68 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<ChannelHypeTrainEndEvent>(Event);
             var hypeEnd = (ChannelHypeTrainEndEvent)Event;
             Assert.Equal("pogchamp", hypeEnd.TopContributions.FirstOrDefault().UserLogin);
-            Assert.Equal(2, hypeEnd.Level);
-            Assert.Equal("2020-07-15T17:16:11.17106713Z", hypeEnd.EndedAt);
+            Assert.Equal(1, hypeEnd.Level);
+            Assert.Equal("regular", hypeEnd.Type);
+            Assert.Equal("2020-07-15T17:21:03.17106713Z", hypeEnd.EndedAt);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChannelHypeTrainBeginShared()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.hype_train.begin",
+                "2",
+                AddPath,
+                "ChannelHypeTrainBeginShared.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelHypeTrainBeginEvent>(Event);
+            var hypeBegin = (ChannelHypeTrainBeginEvent)Event;
+            Assert.True(hypeBegin.IsSharedTrain);
+            Assert.Equal("treasure", hypeBegin.Type);
+            Assert.NotNull(hypeBegin.SharedTrainParticipants);
+            Assert.Equal(2, hypeBegin.SharedTrainParticipants.Count);
+            Assert.Equal("456", hypeBegin.SharedTrainParticipants.First().BroadcasterUserId);
+            Assert.Equal("pogchamp", hypeBegin.SharedTrainParticipants.First().BroadcasterUserLogin);
+            Assert.Equal("PogChamp", hypeBegin.SharedTrainParticipants.First().BroadcasterUserName);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChannelHypeTrainEndShared()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.hype_train.end",
+                "2",
+                AddPath,
+                "ChannelHypeTrainEndShared.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelHypeTrainEndEvent>(Event);
+            var hypeEnd = (ChannelHypeTrainEndEvent)Event;
+            Assert.True(hypeEnd.IsSharedTrain);
+            Assert.Equal("treasure", hypeEnd.Type);
+            Assert.NotNull(hypeEnd.SharedTrainParticipants);
+            Assert.Equal(2, hypeEnd.SharedTrainParticipants.Count);
+            Assert.Equal("456", hypeEnd.SharedTrainParticipants.First().BroadcasterUserId);
+            Assert.Equal("pogchamp", hypeEnd.SharedTrainParticipants.First().BroadcasterUserLogin);
+            Assert.Equal("PogChamp", hypeEnd.SharedTrainParticipants.First().BroadcasterUserName);
         }
 
         [Fact]
@@ -508,7 +569,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
         {
             string messageString = await HelperFunctions.LoadNotificationAsync(
                 "channel.hype_train.progress",
-                "1",
+                "2",
                 AddPath,
                 "ChannelHypeTrainProgress.json"
                 );
@@ -523,9 +584,11 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<ChannelHypeTrainProgressEvent>(Event);
             var hypeEnd = (ChannelHypeTrainProgressEvent)Event;
             Assert.Equal("pogchamp", hypeEnd.TopContributions.FirstOrDefault().UserLogin);
-            Assert.Equal("pogchamp", hypeEnd.LastContribution.UserLogin);
-            Assert.Equal(2, hypeEnd.Level);
-            Assert.Equal(200, hypeEnd.Progress);
+            Assert.Equal(1, hypeEnd.Level);
+            Assert.Equal(137, hypeEnd.Progress);
+            Assert.Equal("regular", hypeEnd.Type);
+            Assert.Null(hypeEnd.AllTimeHighLevel);
+            Assert.Null(hypeEnd.AllTimeHighTotal);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
