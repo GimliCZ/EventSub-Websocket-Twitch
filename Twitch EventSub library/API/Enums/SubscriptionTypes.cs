@@ -12,6 +12,7 @@
         ChannelFollow,
         ChannelAdBreakBegin,
         ChannelBitsUse,
+        ChannelCustomPowerUpRedemptionAdd,
         ChannelChatClear,
         ChannelChatClearUserMessages,
         ChannelChatMessage,

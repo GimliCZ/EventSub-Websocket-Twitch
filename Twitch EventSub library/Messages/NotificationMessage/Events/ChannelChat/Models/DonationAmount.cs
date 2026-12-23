@@ -7,7 +7,7 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelChat.Models
         [JsonProperty("value")]
         public int Value { get; set; }
 
-        [JsonProperty("decimal_place")]
+        [JsonProperty("decimal_places")]
         public int DecimalPlace { get; set; }
 
         [JsonProperty("currency")]

@@ -19,11 +19,11 @@
     "broadcaster_user_id": "1337",
     "broadcaster_user_name": "Cool_User",
     "broadcaster_user_login": "cool_user",
-    "moderator_user_id": "1338",
-    "moderator_user_name": "Cool_Mod",
-    "moderator_user_login": "cool_mod",
     "session_id": "2KFRQbFtpmfyD3IevNRnCzOPRJI",
     "started_at": "2023-04-11T16:20:03.17106713Z",
-    "ended_at": "2023-04-11T17:51:29.153485Z"
+    "ended_at": "2023-04-11T17:51:29.153485Z",
+    "host_user_id": "141981764",
+    "host_user_login": "twitchdev",
+    "host_user_name": "TwitchDev"
   }
 }

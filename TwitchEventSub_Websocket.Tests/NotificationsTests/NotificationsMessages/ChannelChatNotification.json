@@ -76,6 +76,26 @@
       "color": "blue"
     },
     "bits_badge_tier": null,
-    "charity_donation": null
+    "charity_donation": null,
+    "watch_streak": null,
+    "modiversary": null,
+    "gifted_drops_summary": null,
+    "shared_chat_sub": null,
+    "shared_chat_resub": null,
+    "shared_chat_sub_gift": null,
+    "shared_chat_community_sub_gift": null,
+    "shared_chat_gift_paid_upgrade": null,
+    "shared_chat_prime_paid_upgrade": null,
+    "shared_chat_pay_it_forward": null,
+    "shared_chat_raid": null,
+    "shared_chat_announcement": null,
+    "shared_chat_modiversary": null,
+    "shared_chat_gifted_drops_summary": null,
+    "source_broadcaster_user_id": null,
+    "source_broadcaster_user_login": null,
+    "source_broadcaster_user_name": null,
+    "source_message_id": null,
+    "source_badges": null,
+    "is_source_only": null
   }
 }

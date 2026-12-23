@@ -93,6 +93,15 @@ namespace Twitch.EventSub.SubsRegister
             Conditions = CondList(ConditionTypes.BroadcasterUserId)
         };
 
+        public static readonly RegisterItem RegChannelCustomPowerUpRedemptionAdd = new RegisterItem
+        {
+            Key = RegisterKeys.ChannelCustomPowerUpRedemptionAdd.ToEventString(),
+            Ver = "1",
+            SpecificObject = typeof(ChannelCustomPowerUpRedemptionAddEvent),
+            SubscriptionType = SubscriptionTypes.ChannelCustomPowerUpRedemptionAdd,
+            Conditions = CondList(ConditionTypes.BroadcasterUserId, ConditionTypes.RewardId)
+        };
+
         public static readonly RegisterItem RegConduitShardDisabled = new RegisterItem
         {
             Key = RegisterKeys.ConduitShardDisabled.ToEventString(),
@@ -195,7 +204,7 @@ namespace Twitch.EventSub.SubsRegister
         public static readonly RegisterItem RegChannelHypeTrainBegin = new RegisterItem
         {
             Key = RegisterKeys.ChannelHypeTrainBegin.ToEventString(),
-            Ver = "1",
+            Ver = "2",
             SpecificObject = typeof(ChannelHypeTrainBeginEvent),
             SubscriptionType = SubscriptionTypes.ChannelHypeTrainBegin,
             Conditions = CondList(ConditionTypes.BroadcasterUserId)
@@ -204,7 +213,7 @@ namespace Twitch.EventSub.SubsRegister
         public static readonly RegisterItem RegChannelHypeTrainEnd = new RegisterItem
         {
             Key = RegisterKeys.ChannelHypeTrainEnd.ToEventString(),
-            Ver = "1",
+            Ver = "2",
             SpecificObject = typeof(ChannelHypeTrainEndEvent),
             SubscriptionType = SubscriptionTypes.ChannelHypeTrainEnd,
             Conditions = CondList(ConditionTypes.BroadcasterUserId)
@@ -213,7 +222,7 @@ namespace Twitch.EventSub.SubsRegister
         public static readonly RegisterItem RegChannelHypeTrainProgress = new RegisterItem
         {
             Key = RegisterKeys.ChannelHypeTrainProgress.ToEventString(),
-            Ver = "1",
+            Ver = "2",
             SpecificObject = typeof(ChannelHypeTrainProgressEvent),
             SubscriptionType = SubscriptionTypes.ChannelHypeTrainProgress,
             Conditions = CondList(ConditionTypes.BroadcasterUserId)

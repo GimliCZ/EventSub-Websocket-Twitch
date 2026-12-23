@@ -42,13 +42,13 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.Automod
         public AutomodMessage Message { get; init; } = null!;
 
         [JsonProperty("status")]
-        public string Status { get; init; } = null!; // Approved | Denied | Expired
+        public string Status { get; init; } = null!; // approved | denied
 
         [JsonProperty("held_at")]
         public DateTimeOffset HeldAt { get; init; }
 
         [JsonProperty("reason")]
-        public string Reason { get; init; } = null!; // automod | blocked_term
+        public string Reason { get; init; } = null!; // automod | blocked_term | blocked_link | unknown
 
         [JsonProperty("automod")]
         public AutomodDetails? Automod { get; init; }

@@ -4,12 +4,6 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.Automod;
 
 public class AutomodSettingsUpdateEvent : WebSocketNotificationEvent
 {
-    [JsonProperty("data")]
-    public List<Data> data { get; set; }
-}
-
-public class Data
-{
     [JsonProperty("broadcaster_user_id")]
     public string BroadcasterUserId { get; set; }
 

@@ -14,13 +14,13 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events
         public string BroadcasterUserName { get; set; }
         
         [JsonProperty("duration_seconds")]
-        public string DurationSeconds { get; set; }
+        public int DurationSeconds { get; set; }
 
         [JsonProperty("started_at")]
         public string StartedAt { get; set; }
 
         [JsonProperty("is_automatic")]
-        public string IsAutomatic { get; set; }
+        public bool IsAutomatic { get; set; }
 
         [JsonProperty("requester_user_id")]
         public string RequesterUserId { get; set; }

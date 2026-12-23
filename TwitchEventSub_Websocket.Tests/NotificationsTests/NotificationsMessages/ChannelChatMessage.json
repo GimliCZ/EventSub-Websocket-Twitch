@@ -31,7 +31,8 @@
           "text": "Hi chat",
           "cheermote": null,
           "emote": null,
-          "mention": null
+          "mention": null,
+          "gif": null
         }
       ]
     },
@@ -57,6 +58,12 @@
     "cheer": null,
     "reply": null,
     "channel_points_custom_reward_id": null,
-    "channel_points_animation_id": null
+    "channel_points_animation_id": null,
+    "source_broadcaster_user_id": null,
+    "source_broadcaster_user_login": null,
+    "source_broadcaster_user_name": null,
+    "source_message_id": null,
+    "source_badges": null,
+    "is_source_only": null
   }
 }

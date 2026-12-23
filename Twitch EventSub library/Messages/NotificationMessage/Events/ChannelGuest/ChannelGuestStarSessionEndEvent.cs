@@ -30,5 +30,14 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelGuest
 
         [JsonProperty("ended_at")]
         public string EndedAt { get; set; }
+
+        [JsonProperty("host_user_id")]
+        public string HostUserId { get; set; }
+
+        [JsonProperty("host_user_name")]
+        public string HostUserName { get; set; }
+
+        [JsonProperty("host_user_login")]
+        public string HostUserLogin { get; set; }
     }
 }

@@ -61,7 +61,7 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelPoints
         public string BackgroundColor { get; set; }
 
         [JsonProperty("image")]
-        public Image Image { get; set; }
+        public Image? Image { get; set; }
 
         [JsonProperty("default_image")]
         public DefaultImage DefaultImage { get; set; }

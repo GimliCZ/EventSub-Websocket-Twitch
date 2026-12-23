@@ -9,45 +9,58 @@
       "broadcaster_user_id": "1337",
       "moderator_user_id": "9001"
     },
+    "created_at": "2023-04-11T10:11:12.123Z",
     "transport": {
       "method": "webhook",
       "callback": "https://example.com/webhooks/callback"
-    },
-    "created_at": "2023-04-11T10:11:12.123Z"
+    }
   },
   "event": {
     "broadcaster_user_id": "1337",
-    "broadcaster_user_name": "blah",
     "broadcaster_user_login": "blahblah",
+    "broadcaster_user_name": "blah",
     "user_id": "456789012",
-    "user_name": "baduser",
     "user_login": "baduserbla",
+    "user_name": "baduser",
     "message_id": "bad-message-id",
-    "message": "This is a bad message… ",
-    "level": 5,
-    "category": "aggressive",
-    "held_at": "2022-12-02T15:00:00.00Z",
-    "fragments": {
-      "emotes": [
+    "message": {
+      "text": "This is a bad message badtextemote1 cheer100",
+      "fragments": [
         {
-          "text": "badtextemote1",
-          "id": "emote-123",
-          "set-id": "set-emote-1"
+          "type": "text",
+          "text": "This is a bad message ",
+          "emote": null,
+          "cheermote": null
         },
         {
-          "text": "badtextemote2",
-          "id": "emote-234",
-          "set-id": "set-emote-2"
-        }
-      ],
-      "cheermotes": [
+          "type": "emote",
+          "text": "badtextemote1",
+          "emote": {
+            "id": "emote-123",
+            "emote_set_id": "set-emote-1"
+          },
+          "cheermote": null
+        },
         {
-          "text": "badtextcheermote1",
-          "amount": 1000,
-          "prefix": "prefix",
-          "tier": 1
+          "type": "text",
+          "text": " ",
+          "emote": null,
+          "cheermote": null
+        },
+        {
+          "type": "cheermote",
+          "text": "cheer100",
+          "emote": null,
+          "cheermote": {
+            "prefix": "cheer",
+            "bits": 100,
+            "tier": 100
+          }
         }
       ]
-    }
+    },
+    "category": "aggression",
+    "level": 4,
+    "held_at": "2022-12-02T15:00:00Z"
   }
 }

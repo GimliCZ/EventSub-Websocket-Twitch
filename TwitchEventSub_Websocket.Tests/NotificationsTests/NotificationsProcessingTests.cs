@@ -45,8 +45,10 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             var Event = notificationMessage?.Payload?.Event;
             Assert.IsType<AutomodMessageHoldEvent>(Event);
             var automodhold = (AutomodMessageHoldEvent)Event;
-            Assert.Equal(5, automodhold.Level);
-            Assert.Equal("prefix", automodhold.Fragments.Cheermotes.First().Prefix);
+            Assert.Equal(4, automodhold.Level);
+            Assert.Equal("This is a bad message badtextemote1 cheer100", automodhold.Message.Text);
+            Assert.Equal("emote-123", automodhold.Message.Fragments[1].Emote.Id);
+            Assert.Equal("cheer", automodhold.Message.Fragments.Last().Cheermote.Prefix);
                 
         }
         [Fact]
@@ -83,7 +85,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             var Event = notificationMessage?.Payload?.Event;
             Assert.IsType<AutomodMessageUpdateEvent>(Event);
             var automod = (AutomodMessageUpdateEvent)Event;
-            Assert.Equal(5, automod.Level);
+            Assert.Equal(4, automod.Level);
                 
                 
         }
@@ -104,6 +106,9 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<AutomodMessageUpdateEvent>(Event);
             var automod = (AutomodMessageUpdateEvent)Event;
             Assert.Equal("baduser", automod.UserName);
+            Assert.Equal("This is a bad message badtextemote1 cheer100", automod.Message.Text);
+            Assert.Equal("emote-123", automod.Message.Fragments[1].Emote.Id);
+            Assert.Equal("cheer", automod.Message.Fragments.Last().Cheermote.Prefix);
         }
         [Fact]
         public async Task MessageProcessing_AutomodMessageUpdateV2()
@@ -140,7 +145,10 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<AutomodSettingsUpdateEvent>(Event);
             var automod = (AutomodSettingsUpdateEvent)Event;
                 
-            Assert.Equal(3, automod.data.First().Aggression);
+            Assert.Equal("cooluser", automod.BroadcasterUserLogin);
+            Assert.Equal("coolmod", automod.ModeratorUserLogin);
+            Assert.Equal(3, automod.Aggression);
+            Assert.Null(automod.OverallLevel);
         }
         [Fact]
         public async Task MessageProcessing_AutomodTermsUpdate()
@@ -208,7 +216,8 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             var Event = notificationMessage?.Payload?.Event;
             Assert.IsType<ChannelAdBreakBeginEvent>(Event);
             var adbreak = (ChannelAdBreakBeginEvent)Event;
-            Assert.Equal("60", adbreak.DurationSeconds);
+            Assert.Equal(60, adbreak.DurationSeconds);
+            Assert.False(adbreak.IsAutomatic);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
@@ -361,6 +370,9 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             var guestUpdate = (ChannelGuestStarGuestUpdateEvent)Event;
             Assert.Equal("1", guestUpdate.SlotId);
             Assert.Equal(100, guestUpdate.HostVolume);
+            Assert.Equal("1337", guestUpdate.HostUserId);
+            Assert.Equal("Cool_User", guestUpdate.HostUserName);
+            Assert.Equal("cool_user", guestUpdate.HostUserLogin);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
@@ -412,6 +424,9 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             var guestSessionEnd = (ChannelGuestStarSessionEndEvent)Event;
             Assert.Equal("2KFRQbFtpmfyD3IevNRnCzOPRJI", guestSessionEnd.SessionId);
             Assert.Equal("2023-04-11T17:51:29.153485Z", guestSessionEnd.EndedAt);
+            Assert.Equal("141981764", guestSessionEnd.HostUserId);
+            Assert.Equal("TwitchDev", guestSessionEnd.HostUserName);
+            Assert.Equal("twitchdev", guestSessionEnd.HostUserLogin);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
@@ -447,7 +462,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
         {
             string messageString = await HelperFunctions.LoadNotificationAsync(
                 "channel.hype_train.begin",
-                "1",
+                "2",
                 AddPath,
                 "ChannelHypeTrainBegin.json"
                 );
@@ -462,8 +477,12 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<ChannelHypeTrainBeginEvent>(Event);
             var hypeBegin = (ChannelHypeTrainBeginEvent)Event;
             Assert.Equal("pogchamp", hypeBegin.TopContributions.FirstOrDefault().UserLogin);
-            Assert.Equal("pogchamp", hypeBegin.LastContribution.UserLogin);
-            Assert.Equal(2, hypeBegin.Level);
+            Assert.Equal(1, hypeBegin.Level);
+            Assert.Equal(4, hypeBegin.AllTimeHighLevel);
+            Assert.Equal(2845, hypeBegin.AllTimeHighTotal);
+            Assert.Equal("regular", hypeBegin.Type);
+            Assert.False(hypeBegin.IsSharedTrain);
+            Assert.Null(hypeBegin.SharedTrainParticipants);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
@@ -474,7 +493,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
         {
             string messageString = await HelperFunctions.LoadNotificationAsync(
                 "channel.hype_train.end",
-                "1",
+                "2",
                 AddPath,
                 "ChannelHypeTrainEnd.json"
                 );
@@ -489,11 +508,68 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<ChannelHypeTrainEndEvent>(Event);
             var hypeEnd = (ChannelHypeTrainEndEvent)Event;
             Assert.Equal("pogchamp", hypeEnd.TopContributions.FirstOrDefault().UserLogin);
-            Assert.Equal(2, hypeEnd.Level);
-            Assert.Equal("2020-07-15T17:16:11.17106713Z", hypeEnd.EndedAt);
+            Assert.Equal(1, hypeEnd.Level);
+            Assert.Equal("regular", hypeEnd.Type);
+            Assert.Equal("2020-07-15T17:21:03.17106713Z", hypeEnd.EndedAt);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChannelHypeTrainBeginShared()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.hype_train.begin",
+                "2",
+                AddPath,
+                "ChannelHypeTrainBeginShared.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelHypeTrainBeginEvent>(Event);
+            var hypeBegin = (ChannelHypeTrainBeginEvent)Event;
+            Assert.True(hypeBegin.IsSharedTrain);
+            Assert.Equal("treasure", hypeBegin.Type);
+            Assert.NotNull(hypeBegin.SharedTrainParticipants);
+            Assert.Equal(2, hypeBegin.SharedTrainParticipants.Count);
+            Assert.Equal("456", hypeBegin.SharedTrainParticipants.First().BroadcasterUserId);
+            Assert.Equal("pogchamp", hypeBegin.SharedTrainParticipants.First().BroadcasterUserLogin);
+            Assert.Equal("PogChamp", hypeBegin.SharedTrainParticipants.First().BroadcasterUserName);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChannelHypeTrainEndShared()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.hype_train.end",
+                "2",
+                AddPath,
+                "ChannelHypeTrainEndShared.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelHypeTrainEndEvent>(Event);
+            var hypeEnd = (ChannelHypeTrainEndEvent)Event;
+            Assert.True(hypeEnd.IsSharedTrain);
+            Assert.Equal("treasure", hypeEnd.Type);
+            Assert.NotNull(hypeEnd.SharedTrainParticipants);
+            Assert.Equal(2, hypeEnd.SharedTrainParticipants.Count);
+            Assert.Equal("456", hypeEnd.SharedTrainParticipants.First().BroadcasterUserId);
+            Assert.Equal("pogchamp", hypeEnd.SharedTrainParticipants.First().BroadcasterUserLogin);
+            Assert.Equal("PogChamp", hypeEnd.SharedTrainParticipants.First().BroadcasterUserName);
         }
 
         [Fact]
@@ -501,7 +577,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
         {
             string messageString = await HelperFunctions.LoadNotificationAsync(
                 "channel.hype_train.progress",
-                "1",
+                "2",
                 AddPath,
                 "ChannelHypeTrainProgress.json"
                 );
@@ -516,9 +592,11 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<ChannelHypeTrainProgressEvent>(Event);
             var hypeEnd = (ChannelHypeTrainProgressEvent)Event;
             Assert.Equal("pogchamp", hypeEnd.TopContributions.FirstOrDefault().UserLogin);
-            Assert.Equal("pogchamp", hypeEnd.LastContribution.UserLogin);
-            Assert.Equal(2, hypeEnd.Level);
-            Assert.Equal(200, hypeEnd.Progress);
+            Assert.Equal(1, hypeEnd.Level);
+            Assert.Equal(137, hypeEnd.Progress);
+            Assert.Equal("regular", hypeEnd.Type);
+            Assert.Null(hypeEnd.AllTimeHighLevel);
+            Assert.Null(hypeEnd.AllTimeHighTotal);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
@@ -570,6 +648,9 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<ChannelCharityCampaignProgressEvent>(Event);
             var charityProgress = (ChannelCharityCampaignProgressEvent)Event;
             Assert.Equal(1500000, charityProgress.TargetAmount.Value);
+            Assert.Equal("123456", charityProgress.BroadcasterUserId);
+            Assert.Equal("sunnysideup", charityProgress.BroadcasterUserLogin);
+            Assert.Equal("SunnySideUp", charityProgress.BroadcasterUserName);
             Assert.Equal(260000, charityProgress.CurrentAmount.Value);
             Assert.Equal("https://abc.cloudfront.net/ppgf/1000/100.png", charityProgress.CharityLogo);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
@@ -597,6 +678,9 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<ChannelCharityCampaignStartEvent>(Event);
             var charityStart = (ChannelCharityCampaignStartEvent)Event;
             Assert.Equal(1500000, charityStart.TargetAmount.Value);
+            Assert.Equal("123456", charityStart.BroadcasterUserId);
+            Assert.Equal("sunnysideup", charityStart.BroadcasterUserLogin);
+            Assert.Equal("SunnySideUp", charityStart.BroadcasterUserName);
             Assert.Equal(0, charityStart.CurrentAmount.Value);
             Assert.Equal("https://abc.cloudfront.net/ppgf/1000/100.png", charityStart.CharityLogo);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
@@ -624,6 +708,9 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<ChannelCharityCampaignStopEvent>(Event);
             var charityStop = (ChannelCharityCampaignStopEvent)Event;
             Assert.Equal(1500000, charityStop.TargetAmount.Value);
+            Assert.Equal("123456", charityStop.BroadcasterUserId);
+            Assert.Equal("sunnysideup", charityStop.BroadcasterUserLogin);
+            Assert.Equal("SunnySideUp", charityStop.BroadcasterUserName);
             Assert.Equal(1450000, charityStop.CurrentAmount.Value);
             Assert.Equal("2022-07-26T22:00:03.17106713Z", charityStop.StoppedAt);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
@@ -711,6 +798,33 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
         }
 
         [Fact]
+        public async Task MessageProcessing_IsChatMessageGif()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.chat.message",
+                "1",
+                AddPath,
+                "ChannelChatMessageGif.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelChatMessageEvent>(Event);
+            var chatMessage = (ChannelChatMessageEvent)Event;
+            var fragment = chatMessage.Message.Fragments.First();
+            Assert.Equal("gif", fragment.Type);
+            Assert.Equal("Hello", fragment.Text);
+            Assert.NotNull(fragment.Gif);
+            Assert.Equal("a1b2c3", fragment.Gif.Id);
+            Assert.Equal("https://example.com/gifs/a1b2c3.gif", fragment.Gif.Url);
+        }
+
+        [Fact]
         public async Task MessageProcessing_IsChatMessageDelete()
         {
             string messageString = await HelperFunctions.LoadNotificationAsync(
@@ -762,6 +876,210 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChatNotificationResub()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.chat.notification",
+                "1",
+                AddPath,
+                "ChannelChatNotificationResub.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelChatNotificationEvent>(Event);
+            var chatNotification = (ChannelChatNotificationEvent)Event;
+            Assert.NotNull(chatNotification.Resub);
+            Assert.Equal(10, chatNotification.Resub.CumulativeMonths);
+            Assert.Null(chatNotification.Resub.StreakMonths);
+            Assert.True(chatNotification.Resub.IsFreeTrial);
+            Assert.Null(chatNotification.IsSourceOnly);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChatNotificationWatchStreak()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.chat.notification",
+                "1",
+                AddPath,
+                "ChannelChatNotificationWatchStreak.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelChatNotificationEvent>(Event);
+            var chatNotification = (ChannelChatNotificationEvent)Event;
+            Assert.Equal("watch_streak", chatNotification.NoticeType);
+            Assert.NotNull(chatNotification.WatchStreak);
+            Assert.Equal(5, chatNotification.WatchStreak.StreakCount);
+            Assert.Equal(450, chatNotification.WatchStreak.ChannelPointsAwarded);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChatNotificationModiversary()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.chat.notification",
+                "1",
+                AddPath,
+                "ChannelChatNotificationModiversary.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelChatNotificationEvent>(Event);
+            var chatNotification = (ChannelChatNotificationEvent)Event;
+            Assert.Equal("modiversary", chatNotification.NoticeType);
+            Assert.NotNull(chatNotification.Modiversary);
+            Assert.Equal(12, chatNotification.Modiversary.Months);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChatNotificationGiftedDropsSummary()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.chat.notification",
+                "1",
+                AddPath,
+                "ChannelChatNotificationGiftedDropsSummary.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelChatNotificationEvent>(Event);
+            var chatNotification = (ChannelChatNotificationEvent)Event;
+            Assert.Equal("gifted_drops_summary", chatNotification.NoticeType);
+            Assert.NotNull(chatNotification.GiftedDropsSummary);
+            Assert.Equal(10, chatNotification.GiftedDropsSummary.RecipientCount);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChatNotificationCharityDonation()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.chat.notification",
+                "1",
+                AddPath,
+                "ChannelChatNotificationCharityDonation.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelChatNotificationEvent>(Event);
+            var chatNotification = (ChannelChatNotificationEvent)Event;
+            Assert.Equal(550, chatNotification.CharityDonation.Amount.Value);
+            Assert.Equal(2, chatNotification.CharityDonation.Amount.DecimalPlace);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChatNotificationSharedChatSub()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.chat.notification",
+                "1",
+                AddPath,
+                "ChannelChatNotificationSharedChatSub.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelChatNotificationEvent>(Event);
+            var chatNotification = (ChannelChatNotificationEvent)Event;
+            Assert.Equal("shared_chat_sub", chatNotification.NoticeType);
+            Assert.NotNull(chatNotification.SharedChatSub);
+            Assert.Equal("1000", chatNotification.SharedChatSub.SubTier);
+            Assert.True(chatNotification.SharedChatSub.IsFreeTrial);
+            Assert.Equal("112233", chatNotification.SourceBroadcasterUserId);
+            Assert.Equal("streamer33", chatNotification.SourceBroadcasterUserLogin);
+            Assert.Equal("Streamer33", chatNotification.SourceBroadcasterUserName);
+            Assert.Equal("2be7193d-0366-4453-b6ec-b288ce9f2c39", chatNotification.SourceMessageId);
+            Assert.NotNull(chatNotification.SourceBadges);
+            Assert.Equal("subscriber", chatNotification.SourceBadges.First().SetId);
+            Assert.Equal(false, chatNotification.IsSourceOnly);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChatNotificationSharedChatSubGift()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.chat.notification",
+                "1",
+                AddPath,
+                "ChannelChatNotificationSharedChatSubGift.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelChatNotificationEvent>(Event);
+            var chatNotification = (ChannelChatNotificationEvent)Event;
+            Assert.True(chatNotification.ChatterIsAnonymous);
+            Assert.NotNull(chatNotification.SharedChatSubGift);
+            Assert.Null(chatNotification.SharedChatSubGift.CumulativeTotal);
+            Assert.Equal("cooler_user", chatNotification.SharedChatSubGift.RecipientUserLogin);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_IsChatNotificationSharedChatCommunitySubGift()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.chat.notification",
+                "1",
+                AddPath,
+                "ChannelChatNotificationSharedChatCommunitySubGift.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelChatNotificationEvent>(Event);
+            var chatNotification = (ChannelChatNotificationEvent)Event;
+            Assert.True(chatNotification.ChatterIsAnonymous);
+            Assert.NotNull(chatNotification.SharedChatCommunitySubGift);
+            Assert.Null(chatNotification.SharedChatCommunitySubGift.CumulativeTotal);
+            Assert.Equal(5, chatNotification.SharedChatCommunitySubGift.Total);
         }
 
         [Fact]
@@ -968,7 +1286,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.Equal(1000, pointsCustomRewardAdd.MaxPerStream.Value);
             Assert.Equal(1000, pointsCustomRewardAdd.MaxPerUserPerStream.Value);
             Assert.Equal(1000, pointsCustomRewardAdd.GlobalCooldown.Seconds);
-            Assert.Equal("https://static-cdn.jtvnw.net/image-1.png", pointsCustomRewardAdd.Image.Url1x);
+            Assert.Null(pointsCustomRewardAdd.Image);
             Assert.Equal("https://static-cdn.jtvnw.net/default-1.png", pointsCustomRewardAdd.DefaultImage.Url1x);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
@@ -1428,6 +1746,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             var subscribe = (ChannelSubscribeEvent)Event; ;
             Assert.Equal("1000", subscribe.Tier);
             Assert.False(subscribe.IsGift);
+            Assert.True(subscribe.IsFreeTrial);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
@@ -1454,6 +1773,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             var subscribeEnd = (ChannelSubscriptionEndEvent)Event; ;
             Assert.Equal("1000", subscribeEnd.Tier);
             Assert.False(subscribeEnd.IsGift);
+            Assert.True(subscribeEnd.IsFreeTrial);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
@@ -1732,6 +2052,7 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
             Assert.IsType<StreamOfflineEvent>(Event);
             var streamOffline = (StreamOfflineEvent)Event;
             Assert.Equal("Cool_User", streamOffline.BroadcasterUserName);
+            Assert.Equal("9001", streamOffline.Id);
             Assert.Equal("befa7b53-d79d-478f-86b9-120f112b044e", notificationMessage.Metadata.MessageId);
             Assert.Equal("webhook", notificationMessage?.Payload?.Subscription.Transport.Method);
             Assert.Equal("1337", notificationMessage?.Payload?.Subscription.Condition.BroadcasterUserId);
@@ -1780,6 +2101,63 @@ namespace TwitchEventSub_Websocket.Tests.NotificationsTests
                 Assert.IsType<ChannelBitsUseEvent>(Event);
                 var bits = (ChannelBitsUseEvent)Event;
                 Assert.Equal(2, bits.Bits);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_ChannelBitsUseCustomPowerUp()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.bits.use",
+                "1",
+                AddPath,
+                "ChannelBitsUseCustomPowerUp.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelBitsUseEvent>(Event);
+            var bits = (ChannelBitsUseEvent)Event;
+            Assert.Equal("custom_power_up", bits.Type);
+            Assert.Null(bits.PowerUp);
+            Assert.NotNull(bits.CustomPowerUp);
+            Assert.Equal("title", bits.CustomPowerUp.Title);
+            Assert.Equal("92af127c-7326-4483-a52b-b0da0be61c01", bits.CustomPowerUp.RewardId);
+        }
+
+        [Fact]
+        public async Task MessageProcessing_ChannelCustomPowerUpRedemptionAdd()
+        {
+            string messageString = await HelperFunctions.LoadNotificationAsync(
+                "channel.custom_power_up_redemption.add",
+                "1",
+                AddPath,
+                "ChannelCustomPowerUpRedemptionAdd.json"
+                );
+            // Act
+            var result = await MessageProcessing.DeserializeMessageAsync(messageString);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<WebSocketNotificationMessage>(result);
+            var notificationMessage = (WebSocketNotificationMessage)result;
+            var Event = notificationMessage?.Payload?.Event;
+            Assert.IsType<ChannelCustomPowerUpRedemptionAddEvent>(Event);
+            var redemption = (ChannelCustomPowerUpRedemptionAddEvent)Event;
+            Assert.Equal("17fa2df1-ad76-4804-bfa5-a40ef63efe63", redemption.Id);
+            Assert.Equal("1337", redemption.BroadcasterUserId);
+            Assert.Equal("cooler_user", redemption.UserLogin);
+            Assert.Equal("pogchamp", redemption.UserInput);
+            Assert.Equal("fulfilled", redemption.Status);
+            Assert.Equal("92af127c-7326-4483-a52b-b0da0be61c01", redemption.CustomPowerUp.Id);
+            Assert.Equal("title", redemption.CustomPowerUp.Title);
+            Assert.Equal(100, redemption.CustomPowerUp.Bits);
+            Assert.Equal("Power-up prompt", redemption.CustomPowerUp.Prompt);
+            Assert.Equal(new DateTime(2026, 5, 1), redemption.RedeemedAt.UtcDateTime.Date);
         }
 
         [Fact]

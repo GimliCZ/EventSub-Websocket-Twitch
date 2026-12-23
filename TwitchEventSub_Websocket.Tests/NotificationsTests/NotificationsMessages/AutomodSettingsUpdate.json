@@ -16,24 +16,20 @@
     "created_at": "2023-04-11T10:11:12.123Z"
   },
   "event": {
-    "data": [
-      {
-        "broadcaster_user_id": "1337",
-        "broadcaster_user_name": "CoolUser",
-        "broadcaster_user_login": "cooluser",
-        "moderator_user_id": "9001",
-        "moderator_user_name": "CoolMod",
-        "moderator_user_login": "coolmod",
-        "overall_level": null,
-        "disability": 3,
-        "aggression": 3,
-        "sexuality_sex_or_gender": 3,
-        "misogyny": 3,
-        "bullying": 3,
-        "swearing": 0,
-        "race_ethnicity_or_religion": 3,
-        "sex_based_terms":30
-      }
-    ]
+    "broadcaster_user_id": "1337",
+    "broadcaster_user_login": "cooluser",
+    "broadcaster_user_name": "CoolUser",
+    "moderator_user_id": "9001",
+    "moderator_user_login": "coolmod",
+    "moderator_user_name": "CoolMod",
+    "bullying": 3,
+    "overall_level": null,
+    "disability": 3,
+    "race_ethnicity_or_religion": 3,
+    "misogyny": 3,
+    "sexuality_sex_or_gender": 3,
+    "aggression": 3,
+    "sex_based_terms": 3,
+    "swearing": 0
   }
 }

@@ -187,6 +187,7 @@ namespace Twitch.EventSub.Interfaces
         public event AsyncEventHandler<ChannelSharedChatSessionUpdateEvent>  OnSharedChatSessionUpdateEventAsync; 
         public event AsyncEventHandler<ChannelSharedChatSessionEndEvent> OnSharedChatSessionEndEventAsync;
         public event AsyncEventHandler<ChannelBitsUseEvent>  OnBitsUseEventAsync;
+        public event AsyncEventHandler<ChannelCustomPowerUpRedemptionAddEvent> OnCustomPowerUpRedemptionAddEventAsync;
         public event AsyncEventHandler<UserUpdateEvent>  OnUserUpdateEventAsync; 
         public event AsyncEventHandler<AutomodMessageHoldEventV2>  OnAutomodMessageHoldV2EventAsync; 
         public event AsyncEventHandler<AutomodMessageUpdateEventV2>  OnAutomodMessageUpdateV2EventAsync; 

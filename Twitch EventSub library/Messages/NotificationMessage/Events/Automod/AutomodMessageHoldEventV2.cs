@@ -33,7 +33,7 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.Automod
         public DateTimeOffset HeldAt { get; init; }
 
         [JsonProperty("reason")]
-        public string Reason { get; init; } = null!;
+        public string Reason { get; init; } = null!; // automod | blocked_term | blocked_link | unknown
 
         [JsonProperty("automod")]
         public AutomodDetails? Automod { get; init; }

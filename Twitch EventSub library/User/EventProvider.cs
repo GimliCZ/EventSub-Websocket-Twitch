@@ -549,6 +549,10 @@ namespace Twitch.EventSub.User
                     await OnBitsUseEventAsync.TryInvoke(sender, channelBitsUseEvent);
                     break;
                 
+                case ChannelCustomPowerUpRedemptionAddEvent channelCustomPowerUpRedemptionAddEvent:
+                    await OnCustomPowerUpRedemptionAddEventAsync.TryInvoke(sender, channelCustomPowerUpRedemptionAddEvent);
+                    break;
+
                 case ChannelSharedChatSessionBeginEvent channelSharedChatSessionBeginEvent:
                     await OnSharedChatSessionBeginEventAsync.TryInvoke(sender, channelSharedChatSessionBeginEvent);
                     break;
@@ -728,6 +732,7 @@ namespace Twitch.EventSub.User
         public event AsyncEventHandler<ChannelSharedChatSessionUpdateEvent>  OnSharedChatSessionUpdateEventAsync; 
         public event AsyncEventHandler<ChannelSharedChatSessionEndEvent> OnSharedChatSessionEndEventAsync;
         public event AsyncEventHandler<ChannelBitsUseEvent>  OnBitsUseEventAsync;
+        public event AsyncEventHandler<ChannelCustomPowerUpRedemptionAddEvent> OnCustomPowerUpRedemptionAddEventAsync;
         public event AsyncEventHandler<UserUpdateEvent>  OnUserUpdateEventAsync;
         public event AsyncEventHandler<UserWhisperReceivedEvent> OnWhisperReceivedEventAsync; 
         public event AsyncEventHandler<AutomodMessageHoldEventV2>  OnAutomodMessageHoldV2EventAsync; 

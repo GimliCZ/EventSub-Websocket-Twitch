@@ -14,6 +14,6 @@ namespace Twitch.EventSub.Messages.NotificationMessage.Events.ChannelChat.Models
         public string SubTier { get; set; }
 
         [JsonProperty("cumulative_total")]
-        public int CumulativeTotal { get; set; }
+        public int? CumulativeTotal { get; set; }
     }
 }

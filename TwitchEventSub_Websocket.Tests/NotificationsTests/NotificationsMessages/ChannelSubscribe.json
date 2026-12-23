@@ -22,6 +22,7 @@
     "broadcaster_user_login": "cooler_user",
     "broadcaster_user_name": "Cooler_User",
     "tier": "1000",
-    "is_gift": false
+    "is_gift": false,
+    "is_free_trial": true
   }
 }
